@@ -1,0 +1,231 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "provenance": []
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "source": [
+        "# Día 15 — Organización del código en módulos\n",
+        "\n",
+        "Hoy voy a aprender a organizar el código separando\n",
+        "las funciones en partes más claras.\n",
+        "\n",
+        "Día: 15/100"
+      ],
+      "metadata": {
+        "id": "Zm2dZzrvCv93"
+      }
+    },
+    {
+      "cell_type": "code",
+      "execution_count": 1,
+      "metadata": {
+        "id": "Tttz5_ANCi8k"
+      },
+      "outputs": [],
+      "source": [
+        "import json\n",
+        "\n",
+        "def cargar_tareas():\n",
+        "    try:\n",
+        "        with open(\"tareas.json\", \"r\") as archivo:\n",
+        "            return json.load(archivo)\n",
+        "    except:\n",
+        "        return []"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "def guardar_tareas(tareas):\n",
+        "    with open(\"tareas.json\", \"w\") as archivo:\n",
+        "        json.dump(tareas, archivo, indent=4)"
+      ],
+      "metadata": {
+        "id": "eX2zjScPDUPW"
+      },
+      "execution_count": 2,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "def añadir_tarea(tareas):\n",
+        "    titulo = input(\"Nueva tarea: \")\n",
+        "\n",
+        "    tarea = {\n",
+        "        \"titulo\": titulo,\n",
+        "        \"completada\": False\n",
+        "    }\n",
+        "\n",
+        "    tareas.append(tarea)\n",
+        "    guardar_tareas(tareas)"
+      ],
+      "metadata": {
+        "id": "T_rb0p9_DWeK"
+      },
+      "execution_count": 3,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "def mostrar_tareas(tareas):\n",
+        "    for i, tarea in enumerate(tareas, start=1):\n",
+        "        estado = \"✅\" if tarea[\"completada\"] else \"❌\"\n",
+        "        print(i, \"-\", tarea[\"titulo\"], estado)"
+      ],
+      "metadata": {
+        "id": "jT52BYzoDX3Y"
+      },
+      "execution_count": 4,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "def completar_tarea(tareas):\n",
+        "    mostrar_tareas(tareas)\n",
+        "\n",
+        "    numero = int(input(\"Número: \"))\n",
+        "\n",
+        "    if 1 <= numero <= len(tareas):\n",
+        "        tareas[numero - 1][\"completada\"] = True\n",
+        "        guardar_tareas(tareas)"
+      ],
+      "metadata": {
+        "id": "Fd6WKKxtDZXL"
+      },
+      "execution_count": 5,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "def menu():\n",
+        "    print(\"\\n--- MENÚ ---\")\n",
+        "    print(\"1. Añadir\")\n",
+        "    print(\"2. Mostrar\")\n",
+        "    print(\"3. Completar\")\n",
+        "    print(\"4. Salir\")"
+      ],
+      "metadata": {
+        "id": "u0IaBgqPDboN"
+      },
+      "execution_count": 6,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "def main():\n",
+        "    tareas = cargar_tareas()\n",
+        "    opcion = \"\"\n",
+        "\n",
+        "    while opcion != \"4\":\n",
+        "        menu()\n",
+        "        opcion = input(\"Opción: \")\n",
+        "\n",
+        "        if opcion == \"1\":\n",
+        "            añadir_tarea(tareas)\n",
+        "        elif opcion == \"2\":\n",
+        "            mostrar_tareas(tareas)\n",
+        "        elif opcion == \"3\":\n",
+        "            completar_tarea(tareas)\n",
+        "        elif opcion == \"4\":\n",
+        "            print(\"Adiós\")\n",
+        "        else:\n",
+        "            print(\"Opción inválida\")"
+      ],
+      "metadata": {
+        "id": "qlpAc2f_DdDh"
+      },
+      "execution_count": 7,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "main()"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "sucHF131Ded3",
+        "outputId": "66af574b-cf29-4a0d-ffd1-b7df14047907"
+      },
+      "execution_count": 8,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "\n",
+            "--- MENÚ ---\n",
+            "1. Añadir\n",
+            "2. Mostrar\n",
+            "3. Completar\n",
+            "4. Salir\n",
+            "Opción: 1\n",
+            "Nueva tarea: Ir a la ofi\n",
+            "\n",
+            "--- MENÚ ---\n",
+            "1. Añadir\n",
+            "2. Mostrar\n",
+            "3. Completar\n",
+            "4. Salir\n",
+            "Opción: 2\n",
+            "1 - Ir a la ofi ❌\n",
+            "\n",
+            "--- MENÚ ---\n",
+            "1. Añadir\n",
+            "2. Mostrar\n",
+            "3. Completar\n",
+            "4. Salir\n",
+            "Opción: 3\n",
+            "1 - Ir a la ofi ❌\n",
+            "Número: 3\n",
+            "\n",
+            "--- MENÚ ---\n",
+            "1. Añadir\n",
+            "2. Mostrar\n",
+            "3. Completar\n",
+            "4. Salir\n",
+            "Opción: 2\n",
+            "1 - Ir a la ofi ❌\n",
+            "\n",
+            "--- MENÚ ---\n",
+            "1. Añadir\n",
+            "2. Mostrar\n",
+            "3. Completar\n",
+            "4. Salir\n",
+            "Opción: 4\n",
+            "Adiós\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [],
+      "metadata": {
+        "id": "6d8iDETODgkB"
+      },
+      "execution_count": null,
+      "outputs": []
+    }
+  ]
+}
